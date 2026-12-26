@@ -11,12 +11,18 @@ export function summarize(days){
   });
   return {total,best,end};
 }
+// GitHub groups activity by week. Trim the extra days at either edge.
+export function recentDays(rows,through){
+  const days=rows.filter(row=>row.date<=through).slice(-365);
+  summarize(days);
+  return days;
+}
 export function activity(days,day){
   const {total,best,end}=summarize(days);
   const colors=day?['#e9e6f3','#d6bef1','#a279db','#7451b2','#413687']:['#26263f','#493870','#7f5bab','#b67fd1','#ffd2a3'];
   const fg=day?'#1d2143':'#faf4ff',secondary=day?'#584173':'#dfc4ff',accent=day?'#bd4235':'#ffab7f';
   const first=new Date(days[0].date+'T00:00:00Z').getUTCDay(),columns=Math.ceil((days.length+first)/7);
-  const pitch=1212/columns,cell=pitch-4,max=Math.max(1,...days.map(d=>d.contributionCount));
+  const pitch=1212/Math.max(columns,52),cell=pitch-4,max=Math.max(1,...days.map(d=>d.contributionCount));
   const grid=days.map(({contributionCount:n},i)=>{
     const index=i+first,col=Math.floor(index/7),row=index%7;
     const tone=n?1+Math.round(Math.log(n)/Math.log(Math.max(max,2))*3):0;

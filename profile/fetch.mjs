@@ -1,5 +1,5 @@
 import {readFileSync,writeFileSync,mkdirSync,renameSync} from 'node:fs';
-import {summarize} from './calendar.mjs';
+import {recentDays} from './calendar.mjs';
 const {username}=JSON.parse(readFileSync(new URL('config.json',import.meta.url),'utf8'));
 const token=process.env.GITHUB_TOKEN;
 if(!token){
@@ -13,9 +13,10 @@ if(!token){
   if(!response.ok)throw Error('GitHub GraphQL returned '+response.status);
   const {data,errors}=await response.json();
   if(errors?.length||!data?.user)throw Error('Calendar unavailable. Previous cards left unchanged.');
-  const days=data.user.contributionsCollection.contributionCalendar.weeks.flatMap(w=>w.contributionDays);
-  if(days.length<350||days.length>370)throw Error('Unexpected year length.');
-  summarize(days);
+  const rows=data.user.contributionsCollection.contributionCalendar.weeks.flatMap(w=>w.contributionDays);
+  const through=new Date().toISOString().slice(0,10);
+  const days=recentDays(rows,through);
+  console.log('Calendar length',rows.length,'using',days.length,'days from',days[0].date,'through',days.at(-1).date);
   const folder=new URL('data/',import.meta.url);
   mkdirSync(folder,{recursive:true});
   writeFileSync(new URL('github.tmp',folder),JSON.stringify({username,days}));

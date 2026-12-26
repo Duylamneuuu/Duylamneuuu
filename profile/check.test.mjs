@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {summarize,activity} from './calendar.mjs';
+import {summarize,activity,recentDays} from './calendar.mjs';
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 const cfg=JSON.parse(read('config.json'));
 const md=read('../README.md');
@@ -39,4 +39,13 @@ test('Yearly activity renders one square for every calendar day',()=>{
     assert.equal([...graph.matchAll(/style="animation:light/g)].length,365);
     assert.doesNotMatch(graph,/NaN|undefined/);
   }
+});
+
+test('Trim week padding and ignore later dates without inventing missing days',()=>{
+  const rows=fixtures(Array(371).fill(1));
+  assert.deepEqual(recentDays(rows,rows[370].date),rows.slice(6));
+  assert.deepEqual(recentDays(rows,rows[368].date),rows.slice(4,369));
+  assert.deepEqual(recentDays(rows.slice(0,70),rows[80].date),rows.slice(0,70));
+  assert.throws(()=>recentDays([],rows[0].date));
+  assert.throws(()=>recentDays(rows.slice(0,60).concat(rows.slice(61)),rows[370].date));
 });
