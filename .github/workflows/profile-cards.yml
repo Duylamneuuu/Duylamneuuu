@@ -1,0 +1,45 @@
+name: Profile cards
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 21 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'profile/**'
+      - '!profile/cards/**'
+      - '.github/workflows/profile-cards.yml'
+      - 'package*.json'
+permissions:
+  contents: write
+concurrency:
+  group: profile-cards-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  profile:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Read contribution days
+        run: node profile/fetch.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Draw and test
+        run: |
+          node profile/render.mjs
+          node --test profile/check.test.mjs
+          python3 -c 'import pathlib, xml.etree.ElementTree as ET; [ET.parse(p) for p in pathlib.Path("profile/cards").glob("*.svg")]'
+      - name: Update changed images and README
+        run: |
+          git add -- README.md profile/cards
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh profile cards"
+          git push origin HEAD:main

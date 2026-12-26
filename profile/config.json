@@ -1,0 +1,41 @@
+{
+  "username": "Duylamneuuu",
+  "name": "Duy Lam",
+  "byline": "E-commerce student at NEU",
+  "intro": "I make games, build tools for other developers, and design apps for campus life. I work with AI agents to test ideas and write code.",
+  "projects": [
+    {
+      "id": "sushi",
+      "title": "SushiLoop",
+      "meta": "UNITY  /  C#",
+      "description": ["Route sushi plates to the right customers", "in a hand-drawn, 20-level puzzle game."],
+      "url": "https://github.com/Duylamneuuu/duylam-builds/blob/main/sushiloop/case-study.md"
+    },
+    {
+      "id": "sprite",
+      "title": "SpriteTurntable",
+      "meta": "BLENDER  /  PYTHON",
+      "description": ["Turn a rigged 3D character into a sheet", "of 2D sprites facing eight directions."],
+      "url": "https://github.com/Duylamneuuu/SpriteTurntable"
+    },
+    {
+      "id": "club",
+      "title": "Clubdrop",
+      "meta": "REACT  /  TYPESCRIPT",
+      "description": ["AI drafts a merch preorder page from", "club notes. Organizers review it first."],
+      "url": "https://github.com/Duylamneuuu/duylam-builds/blob/main/clubdrop/case-study.md"
+    },
+    {
+      "id": "books",
+      "title": "GiaoTrinh",
+      "meta": "NEXT.JS  /  APPWRITE",
+      "description": ["Find used textbooks on campus. Check", "safety tips before contacting a seller."],
+      "url": "https://github.com/Duylamneuuu/duylam-builds/blob/main/giaotrinh/case-study.md"
+    }
+  ],
+  "more": [
+    ["All case studies", "https://github.com/Duylamneuuu/duylam-builds"],
+    ["clisemver", "https://github.com/Duylamneuuu/clisemver"],
+    ["Public repositories", "https://github.com/Duylamneuuu?tab=repositories"]
+  ]
+}

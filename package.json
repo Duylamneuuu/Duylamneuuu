@@ -1,0 +1,13 @@
+{
+  "name": "duy-lam-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "render": "node profile/render.mjs",
+    "fetch": "node profile/fetch.mjs",
+    "build": "npm run fetch && npm run render",
+    "test": "node --test profile/check.test.mjs"
+  }
+}
