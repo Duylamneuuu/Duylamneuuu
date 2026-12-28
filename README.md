@@ -10,4 +10,4 @@ I make games, build tools for other developers, and design apps for campus life.
 
 <p align="center"><a href="https://github.com/Duylamneuuu/duylam-builds">All case studies</a> &nbsp; · &nbsp; <a href="https://github.com/Duylamneuuu/clisemver">clisemver</a> &nbsp; · &nbsp; <a href="https://github.com/Duylamneuuu?tab=repositories">Public repositories</a></p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/activity-dark.svg"><img alt="343 contributions · Best streak in view · 4 days · 2025-12-27 to 2026-12-26" width="100%" src="./profile/cards/activity-light.svg"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/activity-dark.svg"><img alt="345 contributions · Best streak in view · 4 days · 2025-12-29 to 2026-12-28" width="100%" src="./profile/cards/activity-light.svg"></picture>
