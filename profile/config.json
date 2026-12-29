@@ -19,11 +19,11 @@
       "url": "https://github.com/Duylamneuuu/SpriteTurntable"
     },
     {
-      "id": "club",
-      "title": "Clubdrop",
-      "meta": "REACT  /  TYPESCRIPT",
-      "description": ["AI drafts a merch preorder page from", "club notes. Organizers review it first."],
-      "url": "https://github.com/Duylamneuuu/duylam-builds/blob/main/clubdrop/case-study.md"
+      "id": "marstreak",
+      "title": "MarStreak",
+      "meta": "NODE.JS  /  DISCORD.JS",
+      "description": ["Check in on Discord to keep your streak", "and get three new quests each day."],
+      "url": "https://github.com/Duylamneuuu/marstreak"
     },
     {
       "id": "books",
